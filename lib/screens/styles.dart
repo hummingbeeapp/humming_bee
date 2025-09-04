@@ -5,15 +5,18 @@ import 'package:my_breathing_space/screens/chooseSession.dart';
 import 'package:my_breathing_space/screens/session_player.dart';
 
 import '../styles/styles.dart';
+import '../utility/CustomBlueButton.dart';
 
-class DurationScreen extends StatefulWidget {
-  const DurationScreen({super.key});
+class StylesScreen extends StatefulWidget {
+  const StylesScreen({super.key});
 
   @override
-  State<DurationScreen> createState() => _DurationScreenState();
+  State<StylesScreen> createState() => _StylesScreenState();
 }
 
-class _DurationScreenState extends State<DurationScreen> {
+class _StylesScreenState extends State<StylesScreen> {
+  int? selectedIndex; // To track selected item
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,7 +44,7 @@ class _DurationScreenState extends State<DurationScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(30, 90, 0, 0),
-                child: Text(AppString.duration, style: shrikhand),
+                child: Text(AppString.styles, style: shrikhand),
               ),
             ],
           ),
@@ -51,6 +54,7 @@ class _DurationScreenState extends State<DurationScreen> {
             itemCount: 5,
             shrinkWrap: true,
             itemBuilder: (context, index) {
+              bool isSelected = selectedIndex == index;
               return GestureDetector(
                 onTap: () {
                   Navigator.pop(context);
@@ -59,7 +63,9 @@ class _DurationScreenState extends State<DurationScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                   child: GestureDetector(
                     onTap: () {
-                      Navigator.pop(context);
+                      setState(() {
+                        selectedIndex = index; // update selection
+                      });
                     },
                     child: SizedBox(
                       height: 60,
@@ -67,14 +73,14 @@ class _DurationScreenState extends State<DurationScreen> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: AppColors.greyDark,
+                          color: isSelected ? AppColors.blue : AppColors.greyDark,
                         ),
                         child: Row(
                           children: [
                             Expanded(
                               child: Center(
                                 child: Text(
-                                  AppString.tenMin,
+                                  AppString.energising,
                                   style: montseeratTextStyleMedium,
                                 ),
                               ),
@@ -87,6 +93,28 @@ class _DurationScreenState extends State<DurationScreen> {
                 ),
               );
             },
+          ),
+
+          Spacer(),
+
+          //Button
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 80),
+            child: CustomBlueButton(
+              text: AppString.save,
+              onPressed: () {
+                if (selectedIndex == null) {
+                  //No item selected
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please select a level before proceeding."),
+                    ),
+                  );
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+            ),
           ),
         ],
       ),

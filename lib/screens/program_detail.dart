@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_breathing_space/colors/colors.dart';
+import 'package:my_breathing_space/constants/string.dart';
 import 'package:my_breathing_space/screens/session_player.dart';
 import 'package:my_breathing_space/styles/styles.dart';
 
@@ -18,7 +19,7 @@ class _ProgramDetailState extends State<ProgramDetail> {
       //Rotate the image by 90 degrees on click
       _rotationAngle += 90.0;
       if (_rotationAngle == 360) {
-        _rotationAngle = 0.0;  // Reset to 0 degrees if 360 degrees is reached
+        _rotationAngle = 0.0; // Reset to 0 degrees if 360 degrees is reached
       }
     });
   }
@@ -97,7 +98,7 @@ class _ProgramDetailState extends State<ProgramDetail> {
                     GestureDetector(
                       onTap: _rotate,
                       child: Transform.rotate(
-                        angle: _rotationAngle ,
+                        angle: _rotationAngle,
                         child: Image.asset(
                           'assets/images/arrow.png',
                           width: 16,
@@ -152,8 +153,6 @@ class _ProgramDetailState extends State<ProgramDetail> {
 
                 SizedBox(height: 40),
 
-
-
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: SizedBox(
@@ -185,7 +184,7 @@ class _ProgramDetailState extends State<ProgramDetail> {
                           shadowColor: Colors.transparent,
                         ),
                         child: Text(
-                          'Start session',
+                          AppString.watch_tutorial,
                           style: montseeratTextStyle.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.w600,
@@ -195,7 +194,6 @@ class _ProgramDetailState extends State<ProgramDetail> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),

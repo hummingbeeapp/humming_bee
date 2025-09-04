@@ -21,7 +21,10 @@ class SessionList extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(Icons.arrow_back, color: Colors.white),
+              Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: Icon(Icons.arrow_back, color: Colors.white),
+              ),
               SizedBox(width: 20),
               Text(sessionType, style: petronaTextStyle),
               SizedBox(
@@ -136,11 +139,7 @@ class SessionList extends StatelessWidget {
             margin: EdgeInsets.all(10),
             child: Row(
               children: [
-                Image.asset(
-                  'assets/images/dummy.png',
-                  width: 80,
-                  height: 80,
-                ),
+                Image.asset('assets/images/dummy.png', width: 80, height: 80),
                 SizedBox(width: 5),
                 Expanded(
                   child: Column(
@@ -148,9 +147,7 @@ class SessionList extends StatelessWidget {
                     children: [
                       Text(
                         'Bhastrika Pranayama',
-                        style: montseeratTextStyleSmall.copyWith(
-                          fontSize: 16,
-                        ),
+                        style: montseeratTextStyleSmall.copyWith(fontSize: 16),
                       ),
                       Text(
                         'Beginner - 10 mins',
@@ -173,19 +170,9 @@ class SessionList extends StatelessWidget {
                     ],
                   ),
                 ),
-
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Image.asset(
-                    'assets/images/tick_done.png',
-                    width: 20,
-                    height: 20,
-                  ),
-                ),
               ],
             ),
           ),
-
 
           SizedBox(height: 40),
 
@@ -253,15 +240,6 @@ class SessionList extends StatelessWidget {
                               ),
                             ),
                           ],
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Image.asset(
-                          'assets/images/tick_done.png',
-                          width: 20,
-                          height: 20,
                         ),
                       ),
                     ],

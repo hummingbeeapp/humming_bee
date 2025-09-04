@@ -5,15 +5,18 @@ import 'package:my_breathing_space/screens/chooseSession.dart';
 import 'package:my_breathing_space/screens/session_player.dart';
 
 import '../styles/styles.dart';
+import '../utility/CustomBlueButton.dart';
 
-class MenuScreen extends StatefulWidget {
-  const MenuScreen({super.key});
+class DurationScreen extends StatefulWidget {
+  const DurationScreen({super.key});
 
   @override
-  State<MenuScreen> createState() => _MenuScreenState();
+  State<DurationScreen> createState() => _DurationScreenState();
 }
 
-class _MenuScreenState extends State<MenuScreen> {
+class _DurationScreenState extends State<DurationScreen> {
+  int? selectedIndex;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,179 +26,96 @@ class _MenuScreenState extends State<MenuScreen> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           //Heading text
-          Padding(
-            padding: const EdgeInsets.all(90.0),
-            child: Text(AppString.breathe, style: shrikhand),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-            child: SizedBox(
-              height: 60,
-              width: double.infinity,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: AppColors.greyDark,
-                ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Image.asset(
-                        "assets/images/timer.png",
-                        width: 20,
-                        height: 20,
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          AppString.tenMin,
-                          style: montseeratTextStyleMedium,
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Transform.rotate(
-                        angle: 1.57,
-                        child: Image.asset(
-                          "assets/images/arrow.png",
-                          width: 20,
-                          height: 20,
-                        ),
-                      ),
-                    ),
-                  ],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(30, 90, 10, 0),
+                  child: Image.asset(
+                    'assets/images/back_arrow.png',
+                    height: 30,
+                    width: 30,
+                  ),
                 ),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(30, 90, 0, 0),
+                child: Text(AppString.duration, style: shrikhand),
+              ),
+            ],
           ),
 
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: SizedBox(
-              height: 60,
-              width: double.infinity,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: AppColors.greyDark,
-                ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Image.asset(
-                        "assets/images/energising.png",
-                        width: 20,
-                        height: 20,
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          AppString.energising,
-                          style: montseeratTextStyleMedium,
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Transform.rotate(
-                        angle: 1.57,
-                        child: Image.asset(
-                          "assets/images/arrow.png",
-                          width: 20,
-                          height: 20,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          //list view
+          ListView.builder(
+            itemCount: 5,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              bool isSelected = selectedIndex == index;
 
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: SizedBox(
-              height: 60,
-              width: double.infinity,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: AppColors.greyDark,
-                ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Image.asset(
-                        "assets/images/levels.png",
-                        width: 20,
-                        height: 20,
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          AppString.allLevels,
-                          style: montseeratTextStyleMedium,
+              return GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                    child: SizedBox(
+                      height: 60,
+                      width: double.infinity,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color:
+                              isSelected ? AppColors.blue : AppColors.greyDark,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Center(
+                                child: Text(
+                                  AppString.tenMin,
+                                  style: montseeratTextStyleMedium,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Transform.rotate(
-                        angle: 1.57,
-                        child: Image.asset(
-                          "assets/images/arrow.png",
-                          width: 20,
-                          height: 20,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
 
           Spacer(),
 
           //Button
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 50),
-            child: SizedBox(
-              height: 60,
-              width: double.infinity,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: AppColors.blue,
-                ),
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => ChooseSession()),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shadowColor: Colors.transparent,
-                  ),
-                  child: Text(
-                    AppString.breathe,
-                    style: montseeratTextStyle.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 80),
+            child: CustomBlueButton(
+              text: AppString.save,
+              onPressed: () {
+                if (selectedIndex == null) {
+                  //No item selected
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please select a level before proceeding."),
                     ),
-                  ),
-                ),
-              ),
+                  );
+                } else {
+                  Navigator.pop(context);
+                }
+              },
             ),
           ),
         ],

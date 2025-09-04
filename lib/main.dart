@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_breathing_space/screens/home.dart';
+import 'package:my_breathing_space/screens/splash.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,8 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      home: HomeScreen(),
+      home: SplashScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

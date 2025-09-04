@@ -5,15 +5,18 @@ import 'package:my_breathing_space/screens/chooseSession.dart';
 import 'package:my_breathing_space/screens/session_player.dart';
 
 import '../styles/styles.dart';
+import '../utility/CustomBlueButton.dart';
 
-class StylesScreen extends StatefulWidget {
-  const StylesScreen({super.key});
+class LevelsScreen extends StatefulWidget {
+  const LevelsScreen({super.key});
 
   @override
-  State<StylesScreen> createState() => _StylesScreenState();
+  State<LevelsScreen> createState() => _LevelsScreenState();
 }
 
-class _StylesScreenState extends State<StylesScreen> {
+class _LevelsScreenState extends State<LevelsScreen> {
+  int? selectedIndex;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,7 +44,7 @@ class _StylesScreenState extends State<StylesScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(30, 90, 0, 0),
-                child: Text(AppString.styles, style: shrikhand),
+                child: Text(AppString.level, style: shrikhand),
               ),
             ],
           ),
@@ -51,6 +54,8 @@ class _StylesScreenState extends State<StylesScreen> {
             itemCount: 5,
             shrinkWrap: true,
             itemBuilder: (context, index) {
+              bool isSelected = selectedIndex == index;
+
               return GestureDetector(
                 onTap: () {
                   Navigator.pop(context);
@@ -59,7 +64,9 @@ class _StylesScreenState extends State<StylesScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                   child: GestureDetector(
                     onTap: () {
-                      Navigator.pop(context);
+                      setState(() {
+                        selectedIndex = index; // update selection
+                      });
                     },
                     child: SizedBox(
                       height: 60,
@@ -67,14 +74,15 @@ class _StylesScreenState extends State<StylesScreen> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: AppColors.greyDark,
+                          color:
+                              isSelected ? AppColors.blue : AppColors.greyDark,
                         ),
                         child: Row(
                           children: [
                             Expanded(
                               child: Center(
                                 child: Text(
-                                  AppString.tenMin,
+                                  "Beginner",
                                   style: montseeratTextStyleMedium,
                                 ),
                               ),
@@ -87,6 +95,28 @@ class _StylesScreenState extends State<StylesScreen> {
                 ),
               );
             },
+          ),
+
+          Spacer(),
+
+          //Button
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 80),
+            child: CustomBlueButton(
+              text: AppString.save,
+              onPressed: () {
+                if (selectedIndex == null) {
+                  //No item selected
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please select a level before proceeding."),
+                    ),
+                  );
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+            ),
           ),
         ],
       ),

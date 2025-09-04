@@ -21,9 +21,33 @@ const TextStyle montseeratTextStyle = TextStyle(
   decoration: TextDecoration.none,
 );
 
+const TextStyle montseeratTextStyleMedium = TextStyle(
+  fontSize: 14,
+  color: Colors.white,
+  fontFamily: 'Montserrat',
+  decoration: TextDecoration.none,
+);
+
+
+const TextStyle montseeratSemiBold = TextStyle(
+  fontSize: 16,
+  color: Colors.white,
+  fontFamily: 'Montserrat',
+  fontWeight: FontWeight.w600,
+  decoration: TextDecoration.none,
+);
+
+
 const TextStyle montseeratTextStyleSmall = TextStyle(
   fontSize: 11,
   color: Colors.white,
   fontFamily: 'Montserrat',
   decoration: TextDecoration.none,
+);
+
+const TextStyle shrikhand = TextStyle(
+  fontSize: 28,
+  color: Colors.white,
+  fontFamily: 'Shrikhand',
+  decoration: TextDecoration.none
 );
